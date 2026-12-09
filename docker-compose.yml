@@ -1,0 +1,20 @@
+name: designboard
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo-data:/data/db]
+    restart: unless-stopped
+  api:
+    build: ./backend
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/designboard
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (at least 32 characters)}
+    depends_on: [mongo]
+    restart: unless-stopped
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:80"]
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  mongo-data:

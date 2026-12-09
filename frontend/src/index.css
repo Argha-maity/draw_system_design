@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Neutral grays in place of Tailwind's bluish "slate", and a lavender accent. */
+@theme {
+  --color-slate-50: #f8f9fa;
+  --color-slate-100: #f1f1f3;
+  --color-slate-200: #e9e9ec;
+  --color-slate-300: #d6d6da;
+  --color-slate-400: #a8a8ad;
+  --color-slate-500: #85858a;
+  --color-slate-700: #3d3d44;
+  --color-slate-800: #31313a;
+  --color-slate-900: #232329;
+  --color-slate-950: #121212;
+  --color-indigo-400: #a8a5ff;
+  --color-indigo-500: #5b57d1;
+  --color-indigo-600: #6965db;
+}
+
+/* --board is overridden from the "Canvas background" setting. */
+:root { --board: #ffffff; --ink: #1b1b1f; --grid: #dcdce0; color-scheme: light; }
+.dark { --board: #121212; --ink: #f5f5f5; --grid: #2e2e2e; color-scheme: dark; }
+
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: system-ui, sans-serif; }
+
+@layer components {
+  .panel { @apply rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-800 dark:bg-slate-900; }
+  .btn { @apply cursor-pointer rounded-lg px-2.5 py-1.5 text-sm hover:bg-slate-100 disabled:cursor-default disabled:opacity-35 dark:hover:bg-slate-800; }
+  .btn-on { @apply bg-[#e0dfff] text-[#030064] hover:bg-[#e0dfff] dark:bg-[#403e6a] dark:text-white dark:hover:bg-[#403e6a]; }
+  .btn-primary { @apply cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50 dark:bg-indigo-400 dark:text-slate-950 dark:hover:bg-indigo-400; }
+  .chip { @apply cursor-pointer rounded-lg bg-slate-100 px-4 py-2 text-sm hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800; }
+  .item { @apply flex w-full cursor-pointer items-center justify-between gap-6 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-slate-100 disabled:cursor-default disabled:opacity-35 dark:hover:bg-slate-800; }
+  .field { @apply w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700; }
+}
+
+@media print {
+  .panel, .chrome { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
