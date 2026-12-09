@@ -1,0 +1,11 @@
+# Netlify reads this file from the base directory ("frontend").
+[build]
+  command = "npm run build"
+  # Serve Vite's build output, not the source folder.
+  publish = "dist"
+
+# Single-page app: send unknown paths to index.html so client-side routes work.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
