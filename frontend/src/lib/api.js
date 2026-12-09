@@ -1,4 +1,3 @@
-// Two stores with one shape: the Spring Boot API when signed in, localStorage for guests.
 import { uid } from './geometry.js'
 
 const read = (key, fallback) => {
