@@ -1,5 +1,10 @@
 import { uid } from './geometry.js'
 
+const API =
+  import.meta.env?.DEV
+    ? 'http://localhost:9000/api'
+    : 'https://draw-system-design-backend.onrender.com/api'
+
 const read = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback }
 }
@@ -14,7 +19,7 @@ async function request(path, { method = 'GET', body } = {}) {
   const token = session.get()?.token
   let res
   try {
-    res = await fetch('/api' + path, {
+    res = await fetch(API + path, {
       method,
       headers: {
         ...(body && { 'Content-Type': 'application/json' }),
