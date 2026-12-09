@@ -38,7 +38,7 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/auth/register", "/auth/login", "/error").permitAll()
+                .requestMatchers("/", "/auth/register", "/auth/login", "/error").permitAll()
                 .anyRequest().authenticated()
             )
             .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
